@@ -8,8 +8,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cemetery.controllers.DBAppController">
    <children>
       <ImageView fitHeight="407.0" fitWidth="613.0" pickOnBounds="true" StackPane.alignment="CENTER">
          <image>
@@ -22,57 +21,57 @@
                <children>
                   <ImageView fitHeight="412.0" fitWidth="654.0" pickOnBounds="true" translateX="25.0" translateY="6.0">
                      <image>
-                        <Image url="@../../../../../YEAR%202/T1/CCINFOM/dpApp/imgs/sidetab.png" />
+                        <Image url="@../../../sidetab.png" />
                      </image>
                   </ImageView>
                   <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="388.0">
                      <children>
                         <ImageView fitHeight="45.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true" translateX="42.0" translateY="20.0">
                            <image>
-                              <Image url="@../../../../../YEAR%202/T1/CCINFOM/dpApp/imgs/logo.png" />
+                              <Image url="@../../../logo.png" />
                            </image>
                         </ImageView>
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="37.0" prefWidth="162.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+                        <Button fx:id="logBurialBtn" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" onAction="#onLogBurial" prefHeight="37.0" prefWidth="162.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
                            <graphic>
                               <ImageView fitHeight="46.0" fitWidth="79.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-46.0" translateY="30.0">
                                  <image>
-                                    <Image url="@../../../../../YEAR%202/T1/CCINFOM/dpApp/imgs/log_burial_btn.png" />
+                                    <Image url="@../../../log_burial_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
                         <Region prefHeight="26.0" prefWidth="654.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="87.0" prefWidth="161.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="-3.0">
+                        <Button fx:id="logCremationBtn" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" onAction="#onLogCremation" prefHeight="87.0" prefWidth="161.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="-3.0">
                            <graphic>
                               <ImageView fitHeight="46.0" fitWidth="79.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-41.0" translateY="-15.0">
                                  <image>
-                                    <Image url="@../../../../../YEAR%202/T1/CCINFOM/dpApp/imgs/log_cremation_btn.png" />
+                                    <Image url="@../../../log_cremation_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
                         <Region prefHeight="26.0" prefWidth="654.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="87.0" prefWidth="161.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+                        <Button fx:id="logPaymentBtn" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" onAction="#onLogPayment" prefHeight="87.0" prefWidth="161.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
                            <graphic>
                               <ImageView fitHeight="46.0" fitWidth="79.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-47.0" translateY="-71.0">
                                  <image>
-                                    <Image url="@../../../../../YEAR%202/T1/CCINFOM/dpApp/imgs/log_payment_btn.png" />
+                                    <Image url="@../../../log_payment_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
                         <Region prefHeight="26.0" prefWidth="654.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="87.0" prefWidth="161.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+                        <Button fx:id="generateReportBtn" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" onAction="#onGenerateReport" prefHeight="87.0" prefWidth="161.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
                            <graphic>
                               <ImageView fitHeight="46.0" fitWidth="79.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-39.0" translateY="-115.0">
                                  <image>
-                                    <Image url="@../../../../../YEAR%202/T1/CCINFOM/dpApp/imgs/generate_report_btn.png" />
+                                    <Image url="@../../../generate_report_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
                         <Region prefHeight="26.0" prefWidth="654.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="61.0" prefWidth="50.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="55.0" translateY="-7.0">
+                        <Button fx:id="exitBtn" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" onAction="#onExit" prefHeight="61.0" prefWidth="50.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="55.0" translateY="-7.0">
                            <graphic>
                               <ImageView fitHeight="46.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-35.0">
                                  <image>
