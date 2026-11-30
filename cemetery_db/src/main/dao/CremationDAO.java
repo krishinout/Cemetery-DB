@@ -67,4 +67,9 @@ public class CremationDAO {
     public void delete(int id) throws SQLException {
         DBConnection.update("DELETE FROM cremation_records WHERE cremation_id=?", id);
     }
+    
+    public List<String> distinctFuneralHomes() throws SQLException {
+        return DBConnection.query("SELECT DISTINCT funeral_home FROM cremation_records "
+                + "ORDER BY funeral_home", rs -> rs.getString(1));
+    }
 }

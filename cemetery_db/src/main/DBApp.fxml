@@ -226,6 +226,8 @@
                                     </TextField>
                                  </children>
                               </HBox>
+
+                              <ComboBox fx:id="cbFilterValue" managed="false" visible="false" maxWidth="Infinity" minHeight="42.0" prefHeight="42.0" promptText="Select value" style="-fx-background-color: #111111; -fx-background-radius: 50; -fx-font-size: 16; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" HBox.hgrow="ALWAYS" />
                            </children>
                         </HBox>
 

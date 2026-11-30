@@ -26,6 +26,8 @@ import javafx.stage.Stage;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.ArrayList;
 
 public class DBAppController {
 
@@ -40,6 +42,7 @@ public class DBAppController {
     @FXML private TextField txtSearchYear;
     @FXML private StackPane textSearchBox;
     @FXML private HBox dateSearchBox;
+    @FXML private ComboBox<String> cbFilterValue;
 
     // Table
     @FXML private TableView<Object> tblRecords;
@@ -65,18 +68,26 @@ public class DBAppController {
         cbMonth.setItems(FXCollections.observableArrayList(months));
 
         cbSearchBy.valueProperty().addListener((obs, oldV, newV) -> {
-            boolean dateMode = "Date (Month/Year)".equals(newV);
-            textSearchBox.setVisible(!dateMode);
-            textSearchBox.setManaged(!dateMode);
-            dateSearchBox.setVisible(dateMode);
-            dateSearchBox.setManaged(dateMode);
-
             txtSearch.clear();
             txtSearchYear.clear();
             cbSearchMonth.getSelectionModel().clearSelection();
+            cbFilterValue.getSelectionModel().clearSelection();
+
+            if (newV == null || newV.equals("All")) {
+                showSearchMode(true, false, false);
+            } else if (newV.equals("Date (Month/Year)")) {
+                showSearchMode(false, true, false);
+            } else {
+                List<String> opts = filterOptions(newV);
+                cbFilterValue.setItems(FXCollections.observableArrayList(opts));
+                cbFilterValue.setVisibleRowCount(Math.max(1, Math.min(opts.size(), 8)));
+                cbFilterValue.setPromptText("Select " + newV);
+                showSearchMode(false, false, true);
+            }
             applySearchFilter();
         });
 
+        cbFilterValue.valueProperty().addListener((obs, oldV, newV) -> applySearchFilter());
         txtSearch.textProperty().addListener((obs, oldV, newV) -> applySearchFilter());
         txtSearchYear.textProperty().addListener((obs, oldV, newV) -> applySearchFilter());
         cbSearchMonth.valueProperty().addListener((obs, oldV, newV) -> applySearchFilter());
@@ -240,47 +251,36 @@ public class DBAppController {
                 return;
             }
 
-            String text = txtSearch.getText().trim();
-            if (text.isEmpty()) {
+            String value = cbFilterValue.getValue();
+            if (value == null) {          // nothing picked yet, show everything
                 loadAllRecords();
                 return;
             }
 
             if (currentTab.equals("Burials")) {
-                if (searchBy.equals("Payment Status")) {
-                    tblRecords.setItems(FXCollections.observableArrayList(
-                            burialDAO.findByPaymentStatus(normalizeStatus(text))));
-                } else if (searchBy.equals("Type")) {
-                    tblRecords.setItems(FXCollections.observableArrayList(
-                            burialDAO.findByType(normalizeType(text))));
-                } else if (searchBy.equals("Apartment Unit")) {
-                    tblRecords.setItems(FXCollections.observableArrayList(
-                            burialDAO.findByUnitSection(text, null)));
-                } else if (searchBy.equals("Section")) {
-                    tblRecords.setItems(FXCollections.observableArrayList(
-                            burialDAO.findBySection(text)));
-                } else {
-                    loadAllRecords();
+                switch (searchBy) {
+                    case "Payment Status":
+                        tblRecords.setItems(FXCollections.observableArrayList(burialDAO.findByPaymentStatus(value))); break;
+                    case "Type":
+                        tblRecords.setItems(FXCollections.observableArrayList(burialDAO.findByType(value))); break;
+                    case "Apartment Unit":
+                        tblRecords.setItems(FXCollections.observableArrayList(burialDAO.findByUnitSection(value, null))); break;
+                    case "Section":
+                        tblRecords.setItems(FXCollections.observableArrayList(burialDAO.findBySection(value))); break;
+                    default: loadAllRecords();
                 }
-
             } else if (currentTab.equals("Cremations")) {
-                if (searchBy.equals("Payment Status")) {
-                    tblRecords.setItems(FXCollections.observableArrayList(
-                            cremationDAO.findByPaymentStatus(normalizeStatus(text))));
-                } else if (searchBy.equals("Funeral Home")) {
-                    tblRecords.setItems(FXCollections.observableArrayList(
-                            cremationDAO.findByFuneralHome(text)));
-                } else {
-                    loadAllRecords();
+                switch (searchBy) {
+                    case "Payment Status":
+                        tblRecords.setItems(FXCollections.observableArrayList(cremationDAO.findByPaymentStatus(value))); break;
+                    case "Funeral Home":
+                        tblRecords.setItems(FXCollections.observableArrayList(cremationDAO.findByFuneralHome(value))); break;
+                    default: loadAllRecords();
                 }
-
             } else if (currentTab.equals("Payments")) {
-                if (searchBy.equals("Type")) {
-                    tblRecords.setItems(FXCollections.observableArrayList(
-                            paymentDAO.findByType(normalizePaymentType(text))));
-                } else {
-                    loadAllRecords();
-                }
+                if (searchBy.equals("Type"))
+                    tblRecords.setItems(FXCollections.observableArrayList(paymentDAO.findByType(value)));
+                else loadAllRecords();
             }
 
         } catch (NumberFormatException nfe) {
@@ -313,9 +313,34 @@ public class DBAppController {
 
     private void loadAllRecords() {
         try {
-            if (currentTab.equals("Burials")) tblRecords.setItems(FXCollections.observableArrayList(burialDAO.findAll()));
-            else if (currentTab.equals("Cremations")) tblRecords.setItems(FXCollections.observableArrayList(cremationDAO.findAll()));
-            else if (currentTab.equals("Payments")) tblRecords.setItems(FXCollections.observableArrayList(paymentDAO.findAll()));
+            String q = txtSearch.getText() == null ? "" : txtSearch.getText().trim().toLowerCase();
+
+            if (currentTab.equals("Burials")) {
+                List<BurialRecord> list = burialDAO.findAll();
+                if (!q.isEmpty()) list = list.stream().filter(r -> matches(q,
+                                String.valueOf(r.getBurialId()), r.getLastName(), r.getFirstName(), r.getMiddleName(),
+                                r.getFirstName() + " " + r.getLastName(), r.getPayorName(), r.getBurialType(),
+                                r.getLotNumber(), r.getSection(), r.getApartmentUnit(), r.getPaymentStatus()))
+                        .collect(Collectors.toList());
+                tblRecords.setItems(FXCollections.observableArrayList(list));
+
+            } else if (currentTab.equals("Cremations")) {
+                List<CremationRecord> list = cremationDAO.findAll();
+                if (!q.isEmpty()) list = list.stream().filter(r -> matches(q,
+                                String.valueOf(r.getCremationId()), r.getLastName(), r.getFirstName(), r.getMiddleName(),
+                                r.getFirstName() + " " + r.getLastName(), r.getFuneralHome(), r.getPayorName(),
+                                r.getPaymentStatus()))
+                        .collect(Collectors.toList());
+                tblRecords.setItems(FXCollections.observableArrayList(list));
+
+            } else if (currentTab.equals("Payments")) {
+                List<PaymentRecord> list = paymentDAO.findAll();
+                if (!q.isEmpty()) list = list.stream().filter(r -> matches(q,
+                                String.valueOf(r.getPaymentId()), r.getPayorName(), r.getPaymentType(),
+                                String.valueOf(r.getAmount())))
+                        .collect(Collectors.toList());
+                tblRecords.setItems(FXCollections.observableArrayList(list));
+            }
         } catch (Exception e) {
             e.printStackTrace();
             showError(e);
@@ -436,5 +461,35 @@ public class DBAppController {
         a.setContentText(e.getMessage() != null ? e.getMessage() : e.toString());
         applyIcon((Stage) a.getDialogPane().getScene().getWindow());
         a.showAndWait();
+    }
+
+    private void showSearchMode(boolean text, boolean date, boolean dropdown) {
+        textSearchBox.setVisible(text);     textSearchBox.setManaged(text);
+        dateSearchBox.setVisible(date);     dateSearchBox.setManaged(date);
+        cbFilterValue.setVisible(dropdown); cbFilterValue.setManaged(dropdown);
+    }
+
+    private List<String> filterOptions(String searchBy) {
+        try {
+            switch (searchBy) {
+                case "Payment Status":  return List.of("Paid", "Pending Payment");
+                case "Type":
+                    return currentTab.equals("Payments")
+                            ? List.of("Niche", "Apartment", "Cremation")
+                            : List.of("Niche", "Apartment");
+                case "Section":         return burialDAO.distinctSections();
+                case "Apartment Unit":  return burialDAO.distinctUnits();
+                case "Funeral Home":    return cremationDAO.distinctFuneralHomes();
+            }
+        } catch (Exception e) {
+            showError(e);
+        }
+        return new ArrayList<>();
+    }
+
+    private boolean matches(String q, String... fields) {
+        for (String f : fields)
+            if (f != null && f.toLowerCase().contains(q)) return true;
+        return false;
     }
 }

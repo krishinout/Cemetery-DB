@@ -81,4 +81,14 @@ public class BurialDAO {
     public void delete(int id) throws SQLException {
         DBConnection.update("DELETE FROM burial_records WHERE burial_id=?", id);
     }
+
+    public List<String> distinctSections() throws SQLException {
+        return DBConnection.query("SELECT DISTINCT section FROM burial_records "
+                + "WHERE section IS NOT NULL ORDER BY section", rs -> rs.getString(1));
+    }
+
+    public List<String> distinctUnits() throws SQLException {
+        return DBConnection.query("SELECT DISTINCT apartment_unit FROM burial_records "
+                + "WHERE apartment_unit IS NOT NULL ORDER BY apartment_unit", rs -> rs.getString(1));
+    }
 }
