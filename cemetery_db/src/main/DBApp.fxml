@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -38,6 +39,19 @@
                         <Image url="@images/sidetab.png" />
                      </image>
                   </ImageView>
+
+                  <!-- SIDEBAR.
+                       The button PNGs are 1920x1080 canvases (exit is 2000x2000) with the artwork at a different
+                       spot inside each one. Each ImageView has a viewport that crops it to just its artwork.
+                       Each Button is exactly as wide as its image (prefWidth = fitWidth) and is placed with a
+                       left margin, so the button box has no empty space on its left.
+
+                       KNOBS
+                       1) Left margin of every button (Insets left="92.0"): moves all 5 left or right together.
+                       2) The first Region under the logo (84.0): moves the whole stack of 4 buttons up or down.
+                          Spacing is 60 px center to center (40 px button + 20 px Region).
+                       3) Button size: fitWidth on the ImageView. If you change it, set the same value as that
+                          button's prefWidth, minWidth and maxWidth. -->
                   <VBox alignment="CENTER_LEFT" prefHeight="400.0" prefWidth="776.0">
                      <children>
                         <ImageView fitHeight="90.0" fitWidth="230.0" pickOnBounds="true" preserveRatio="true" translateX="84.0" translateY="40.0">
@@ -45,49 +59,94 @@
                               <Image url="@images/logo.png" />
                            </image>
                         </ImageView>
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="74.0" prefWidth="324.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+
+                        <!-- KNOB 2: gap between logo and the first button -->
+                        <Region maxHeight="84.0" minHeight="84.0" prefHeight="84.0" />
+
+                        <!-- Log Burial -->
+                        <Button alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="88.7" minHeight="40.0" minWidth="88.7" mnemonicParsing="false" pickOnBounds="false" prefHeight="40.0" prefWidth="88.7" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                           <VBox.margin>
+                              <Insets left="92.0" />
+                           </VBox.margin>
                            <graphic>
-                              <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-92.0" translateY="60.0">
+                              <ImageView fitWidth="88.7" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;">
+                                 <viewport>
+                                    <Rectangle2D height="241.0" minX="257.0" minY="417.0" width="1267.0" />
+                                 </viewport>
                                  <image>
                                     <Image url="@images/log_burial_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Region prefHeight="52.0" prefWidth="1308.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="-6.0">
+                        <Region maxHeight="20.0" minHeight="20.0" prefHeight="20.0" />
+
+                        <!-- Log Cremation -->
+                        <Button alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="111.2" minHeight="40.0" minWidth="111.2" mnemonicParsing="false" pickOnBounds="false" prefHeight="40.0" prefWidth="111.2" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                           <VBox.margin>
+                              <Insets left="92.0" />
+                           </VBox.margin>
                            <graphic>
-                              <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-82.0" translateY="-30.0">
+                              <ImageView fitWidth="111.2" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;">
+                                 <viewport>
+                                    <Rectangle2D height="479.0" minX="232.0" minY="373.0" width="1590.0" />
+                                 </viewport>
                                  <image>
                                     <Image url="@images/log_cremation_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Region prefHeight="52.0" prefWidth="1308.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+                        <Region maxHeight="20.0" minHeight="20.0" prefHeight="20.0" />
+
+                        <!-- Log Payment -->
+                        <Button alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="100.1" minHeight="40.0" minWidth="100.1" mnemonicParsing="false" pickOnBounds="false" prefHeight="40.0" prefWidth="100.1" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                           <VBox.margin>
+                              <Insets left="92.0" />
+                           </VBox.margin>
                            <graphic>
-                              <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-94.0" translateY="-142.0">
+                              <ImageView fitWidth="100.1" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;">
+                                 <viewport>
+                                    <Rectangle2D height="302.0" minX="266.0" minY="540.0" width="1432.0" />
+                                 </viewport>
                                  <image>
                                     <Image url="@images/log_payment_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Region prefHeight="52.0" prefWidth="1308.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+                        <Region maxHeight="20.0" minHeight="20.0" prefHeight="20.0" />
+
+                        <!-- Generate Report -->
+                        <Button alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="115.3" minHeight="40.0" minWidth="115.3" mnemonicParsing="false" pickOnBounds="false" prefHeight="40.0" prefWidth="115.3" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                           <VBox.margin>
+                              <Insets left="92.0" />
+                           </VBox.margin>
                            <graphic>
-                              <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-78.0" translateY="-230.0">
+                              <ImageView fitWidth="115.3" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;">
+                                 <viewport>
+                                    <Rectangle2D height="415.0" minX="106.0" minY="260.0" width="1648.0" />
+                                 </viewport>
                                  <image>
                                     <Image url="@images/generate_report_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Region prefHeight="52.0" prefWidth="1308.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="122.0" prefWidth="100.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="110.0" translateY="-14.0">
+
+                        <!-- pushes Exit down to the bottom of the sidebar -->
+                        <Region VBox.vgrow="ALWAYS" />
+
+                        <!-- Exit (bottom margin = distance from the bottom edge) -->
+                        <Button alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="34.4" minHeight="40.0" minWidth="34.4" mnemonicParsing="false" pickOnBounds="false" prefHeight="40.0" prefWidth="34.4" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                           <VBox.margin>
+                              <Insets bottom="40.0" left="92.0" />
+                           </VBox.margin>
                            <graphic>
-                              <ImageView fitHeight="92.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-70.0">
+                              <ImageView fitWidth="34.4" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;">
+                                 <viewport>
+                                    <Rectangle2D height="1325.0" minX="414.0" minY="428.0" width="1325.0" />
+                                 </viewport>
                                  <image>
                                     <Image url="@images/exit_button.png" />
                                  </image>
@@ -125,7 +184,7 @@
                               <fx:define>
                                  <ToggleGroup fx:id="tabGroup" />
                               </fx:define>
-                              <ToggleButton fx:id="btnBurials" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" selected="true" style="-fx-background-color: transparent; -fx-padding: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" text="Burials">
+                              <ToggleButton fx:id="btnBurials" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" selected="true" style="-fx-background-color: transparent; -fx-padding: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" text="Burials" toggleGroup="$tabGroup">
                                  <graphic>
                                     <ImageView fitHeight="90.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
@@ -133,9 +192,6 @@
                                        </image>
                                     </ImageView>
                                  </graphic>
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="tabGroup" />
-                                 </toggleGroup>
                               </ToggleButton>
                               <ToggleButton fx:id="btnCremations" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" text="Cremations" toggleGroup="$tabGroup">
                                  <graphic>
