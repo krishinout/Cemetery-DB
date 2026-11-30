@@ -17,7 +17,7 @@ public class LogBurialController {
 
     private final BurialDAO burialDAO = new BurialDAO();
     private Runnable onSaveSuccess;
-    private BurialRecord recordToEdit = null; // Null means we are ADDING, not editing
+    private BurialRecord recordToEdit = null;
 
     @FXML
     public void initialize() {
@@ -25,11 +25,8 @@ public class LogBurialController {
         cbPaymentStatus.setItems(FXCollections.observableArrayList("Paid", "Pending Payment"));
     }
 
-    public void setOnSaveSuccess(Runnable onSaveSuccess) {
-        this.onSaveSuccess = onSaveSuccess;
-    }
+    public void setOnSaveSuccess(Runnable r) { this.onSaveSuccess = r; }
 
-    // Call this method from DBAppController to switch to EDIT mode
     public void setBurialRecord(BurialRecord record) {
         this.recordToEdit = record;
         lblTitle.setText("Edit Burial Record");
@@ -51,43 +48,52 @@ public class LogBurialController {
     @FXML
     void onSave(ActionEvent event) {
         try {
-            BurialRecord r;
-            if (recordToEdit != null) {
-                r = recordToEdit; // Update existing
-            } else {
-                r = new BurialRecord(); // Create new
-            }
+            if (txtLastName.getText().trim().isEmpty())   throw new IllegalArgumentException("Last Name is required.");
+            if (txtFirstName.getText().trim().isEmpty())  throw new IllegalArgumentException("First Name is required.");
+            if (dpDateOfDeath.getValue() == null)         throw new IllegalArgumentException("Date of Death is required.");
+            if (dpDateOfBurial.getValue() == null)        throw new IllegalArgumentException("Date of Burial is required.");
+            if (cbBurialType.getValue() == null)          throw new IllegalArgumentException("Type is required.");
+            if (txtPayorName.getText().trim().isEmpty())  throw new IllegalArgumentException("Payor Name is required.");
+            if (cbPaymentStatus.getValue() == null)       throw new IllegalArgumentException("Payment Status is required.");
 
-            r.setLastName(txtLastName.getText());
-            r.setFirstName(txtFirstName.getText());
-            r.setMiddleName(txtMiddleName.getText());
+            if (dpDateOfBirth.getValue() != null && dpDateOfDeath.getValue().isBefore(dpDateOfBirth.getValue()))
+                throw new IllegalArgumentException("Date of Death cannot be before Date of Birth.");
+            if (dpDateOfBurial.getValue().isBefore(dpDateOfDeath.getValue()))
+                throw new IllegalArgumentException("Date of Burial cannot be before Date of Death.");
+
+            BurialRecord r = (recordToEdit != null) ? recordToEdit : new BurialRecord();
+            r.setLastName(txtLastName.getText().trim());
+            r.setFirstName(txtFirstName.getText().trim());
+            r.setMiddleName(emptyToNull(txtMiddleName.getText()));
             r.setDateOfBirth(dpDateOfBirth.getValue());
             r.setDateOfDeath(dpDateOfDeath.getValue());
             r.setDateOfBurial(dpDateOfBurial.getValue());
             r.setBurialType(cbBurialType.getValue());
-            r.setLotNumber(txtLotNumber.getText());
-            r.setSection(txtSection.getText());
-            r.setApartmentUnit(txtApartmentUnit.getText());
-            r.setPayorName(txtPayorName.getText());
+            r.setLotNumber(emptyToNull(txtLotNumber.getText()));
+            r.setSection(emptyToNull(txtSection.getText()));
+            r.setApartmentUnit(emptyToNull(txtApartmentUnit.getText()));
+            r.setPayorName(txtPayorName.getText().trim());
             r.setPaymentStatus(cbPaymentStatus.getValue());
 
-            if (recordToEdit != null) {
-                burialDAO.update(r);
-            } else {
-                burialDAO.insert(r);
-            }
+            if (recordToEdit != null) burialDAO.update(r);
+            else                       burialDAO.insert(r);
 
             if (onSaveSuccess != null) onSaveSuccess.run();
             closeWindow();
         } catch (Exception e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR, "Error saving record: " + e.getMessage());
-            alert.showAndWait();
+            e.printStackTrace();
+            showError(e.getMessage() != null ? e.getMessage() : e.toString());
         }
     }
 
-    @FXML
-    void onCancel(ActionEvent event) {
-        closeWindow();
+    @FXML void onCancel(ActionEvent event) { closeWindow(); }
+
+    private String emptyToNull(String s) { return (s == null || s.trim().isEmpty()) ? null : s.trim(); }
+
+    private void showError(String msg) {
+        Alert a = new Alert(Alert.AlertType.ERROR, msg, ButtonType.OK);
+        a.setHeaderText(null);
+        a.showAndWait();
     }
 
     private void closeWindow() {
