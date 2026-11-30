@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -18,8 +19,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Everything below is the original layout scaled 2x (600x400 -> 1200x800). -->
-
 <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cemetery.controllers.DBAppController">
    <children>
       <ImageView fitHeight="814.0" fitWidth="1234.0" pickOnBounds="true" StackPane.alignment="CENTER">
@@ -28,7 +27,6 @@
          </image>
       </ImageView>
 
-      <!-- Pinned left + translateX -354 keeps the sidebar where it was in your original layout. -->
       <BorderPane prefHeight="400.0" prefWidth="400.0" translateX="-354.0" StackPane.alignment="CENTER_LEFT">
          <left>
             <StackPane prefHeight="300.0" prefWidth="400.0" translateX="300.0" BorderPane.alignment="CENTER">
@@ -38,6 +36,7 @@
                         <Image url="@images/sidetab.png" />
                      </image>
                   </ImageView>
+
                   <VBox alignment="CENTER_LEFT" prefHeight="400.0" prefWidth="776.0">
                      <children>
                         <ImageView fitHeight="90.0" fitWidth="230.0" pickOnBounds="true" preserveRatio="true" translateX="84.0" translateY="40.0">
@@ -46,58 +45,91 @@
                            </image>
                         </ImageView>
 
-                        <!-- LOG BURIAL BUTTON -->
-                        <Button onAction="#onLogBurial" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="74.0" prefWidth="324.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+                        <Region maxHeight="84.0" minHeight="84.0" prefHeight="84.0" />
+
+                        <!-- Log Burial -->
+                        <Button onAction="#onLogBurial" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="88.7" minHeight="40.0" minWidth="88.7" mnemonicParsing="false" prefHeight="40.0" prefWidth="88.7" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                           <VBox.margin>
+                              <Insets left="92.0" />
+                           </VBox.margin>
                            <graphic>
-                              <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-92.0" translateY="60.0">
+                              <ImageView fitWidth="88.7" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;">
+                                 <viewport>
+                                    <Rectangle2D height="241.0" minX="257.0" minY="417.0" width="1267.0" />
+                                 </viewport>
                                  <image>
                                     <Image url="@images/log_burial_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Region prefHeight="52.0" prefWidth="1308.0" />
+                        <Region maxHeight="20.0" minHeight="20.0" prefHeight="20.0" />
 
-                        <!-- LOG CREMATION BUTTON -->
-                        <Button onAction="#onLogCremation" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="-6.0">
+                        <!-- Log Cremation -->
+                        <Button onAction="#onLogCremation" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="111.2" minHeight="40.0" minWidth="111.2" mnemonicParsing="false" prefHeight="40.0" prefWidth="111.2" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                           <VBox.margin>
+                              <Insets left="92.0" />
+                           </VBox.margin>
                            <graphic>
-                              <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-82.0" translateY="-30.0">
+                              <ImageView fitWidth="111.2" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;">
+                                 <viewport>
+                                    <Rectangle2D height="479.0" minX="232.0" minY="373.0" width="1590.0" />
+                                 </viewport>
                                  <image>
                                     <Image url="@images/log_cremation_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Region prefHeight="52.0" prefWidth="1308.0" />
+                        <Region maxHeight="20.0" minHeight="20.0" prefHeight="20.0" />
 
-                        <!-- LOG PAYMENT BUTTON -->
-                        <Button onAction="#onLogPayment" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+                        <!-- Log Payment -->
+                        <Button onAction="#onLogPayment" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="100.1" minHeight="40.0" minWidth="100.1" mnemonicParsing="false" prefHeight="40.0" prefWidth="100.1" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                           <VBox.margin>
+                              <Insets left="92.0" />
+                           </VBox.margin>
                            <graphic>
-                              <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-94.0" translateY="-142.0">
+                              <ImageView fitWidth="100.1" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;">
+                                 <viewport>
+                                    <Rectangle2D height="302.0" minX="266.0" minY="540.0" width="1432.0" />
+                                 </viewport>
                                  <image>
                                     <Image url="@images/log_payment_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Region prefHeight="52.0" prefWidth="1308.0" />
+                        <Region maxHeight="20.0" minHeight="20.0" prefHeight="20.0" />
 
-                        <!-- GENERATE REPORT BUTTON -->
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+                        <!-- Generate Report -->
+                        <Button onAction="#onGenerate" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="115.3" minHeight="40.0" minWidth="115.3" mnemonicParsing="false" prefHeight="40.0" prefWidth="115.3" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                           <VBox.margin>
+                              <Insets left="92.0" />
+                           </VBox.margin>
                            <graphic>
-                              <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-78.0" translateY="-230.0">
+                              <ImageView fitWidth="115.3" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;">
+                                 <viewport>
+                                    <Rectangle2D height="415.0" minX="106.0" minY="260.0" width="1648.0" />
+                                 </viewport>
                                  <image>
                                     <Image url="@images/generate_report_btn.png" />
                                  </image>
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Region prefHeight="52.0" prefWidth="1308.0" />
 
-                        <!-- EXIT BUTTON -->
-                        <Button onAction="#onExit" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="122.0" prefWidth="100.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="110.0" translateY="-14.0">
+                        <Region VBox.vgrow="ALWAYS" />
+
+                        <!-- Exit -->
+                        <Button onAction="#onExit" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="34.4" minHeight="40.0" minWidth="34.4" mnemonicParsing="false" prefHeight="40.0" prefWidth="34.4" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                           <VBox.margin>
+                              <Insets bottom="40.0" left="92.0" />
+                           </VBox.margin>
                            <graphic>
-                              <ImageView fitHeight="92.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-70.0">
+                              <ImageView fitWidth="34.4" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;">
+                                 <viewport>
+                                    <Rectangle2D height="1325.0" minX="414.0" minY="428.0" width="1325.0" />
+                                 </viewport>
                                  <image>
                                     <Image url="@images/exit_button.png" />
                                  </image>
@@ -110,11 +142,9 @@
             </StackPane>
          </left>
 
-         <!-- CENTER: 680 wide (min = pref = max so the width is fixed). -->
          <center>
             <StackPane maxWidth="680.0" minWidth="680.0" prefHeight="702.0" prefWidth="680.0" translateX="-730.0" BorderPane.alignment="CENTER">
                <children>
-                  <!-- spacing is 0: every gap below is set by a margin on the item underneath it -->
                   <VBox alignment="TOP_CENTER" maxHeight="750.0" maxWidth="680.0" minHeight="600.0" minWidth="680.0" prefHeight="788.0" prefWidth="680.0" spacing="0.0">
                      <padding>
                         <Insets bottom="20.0" left="20.0" right="20.0" top="4.0" />
@@ -126,7 +156,6 @@
                            </font>
                         </Label>
 
-                        <!-- Tabs. Top margin = gap to "Welcome Back" (more negative = closer). -->
                         <HBox alignment="CENTER_LEFT" maxHeight="90.0" minHeight="90.0" prefHeight="90.0" spacing="10.0">
                            <VBox.margin>
                               <Insets left="-26.0" top="-12.0" />
@@ -135,7 +164,7 @@
                               <fx:define>
                                  <ToggleGroup fx:id="tabGroup" />
                               </fx:define>
-                              <ToggleButton fx:id="btnBurials" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" selected="true" style="-fx-background-color: transparent; -fx-padding: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" text="Burials">
+                              <ToggleButton fx:id="btnBurials" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" selected="true" style="-fx-background-color: transparent; -fx-padding: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" text="Burials" toggleGroup="$tabGroup">
                                  <graphic>
                                     <ImageView fitHeight="90.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
@@ -143,9 +172,6 @@
                                        </image>
                                     </ImageView>
                                  </graphic>
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="tabGroup" />
-                                 </toggleGroup>
                               </ToggleButton>
                               <ToggleButton fx:id="btnCremations" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" text="Cremations" toggleGroup="$tabGroup">
                                  <graphic>
@@ -168,12 +194,10 @@
                            </children>
                         </HBox>
 
-                        <!-- Search bar: [Search by] [text field | month + year] -->
                         <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="8.0">
                            <children>
                               <ComboBox fx:id="cbSearchBy" minHeight="42.0" prefHeight="42.0" prefWidth="144.0" promptText="Search By" style="-fx-background-color: #111111; -fx-background-radius: 50; -fx-font-size: 16; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 20, 0, 0, 6);" />
 
-                              <!-- Text mode (Name, ID, ...) -->
                               <StackPane fx:id="textSearchBox" alignment="CENTER_LEFT" maxWidth="Infinity" HBox.hgrow="ALWAYS">
                                  <children>
                                     <TextField fx:id="txtSearch" maxWidth="Infinity" minHeight="-Infinity" prefHeight="42.0" prefWidth="534.0" promptText="Search Records" style="-fx-background-color: #111111; -fx-background-radius: 50; -fx-text-fill: white; -fx-prompt-text-fill: #9a9a9a; -fx-padding: 0 40 0 72; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 20, 0, 0, 6);">
@@ -192,7 +216,6 @@
                                  </children>
                               </StackPane>
 
-                              <!-- Date mode: hidden until "Date" is picked in cbSearchBy -->
                               <HBox fx:id="dateSearchBox" alignment="CENTER_LEFT" managed="false" spacing="8.0" visible="false" HBox.hgrow="ALWAYS">
                                  <children>
                                     <ComboBox fx:id="cbSearchMonth" maxWidth="Infinity" minHeight="42.0" prefHeight="42.0" promptText="Month" style="-fx-background-color: #111111; -fx-background-radius: 50; -fx-font-size: 16; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" HBox.hgrow="ALWAYS" />
@@ -206,7 +229,6 @@
                            </children>
                         </HBox>
 
-                        <!-- Table. Top margin = gap to the search bar (bigger = more space). -->
                         <TableView fx:id="tblRecords" maxHeight="Infinity" maxWidth="Infinity" minHeight="240.0" style="-fx-control-inner-background: black; -fx-base: black;" stylesheets="@table.css" VBox.vgrow="ALWAYS">
                            <VBox.margin>
                               <Insets top="40.0" />
@@ -225,14 +247,13 @@
             </StackPane>
          </center>
 
-         <!-- RIGHT: report summary card, 250 wide. Uses its own cbMonth/txtYear, separate from the search bar. -->
          <right>
             <StackPane maxWidth="250.0" minWidth="250.0" prefWidth="250.0" translateX="-710.0" BorderPane.alignment="TOP_RIGHT">
                <BorderPane.margin>
                   <Insets bottom="20.0" top="88.0" />
                </BorderPane.margin>
                <children>
-                  <ImageView fx:id="summaryBg" fitHeight="720.0" fitWidth="400.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" smooth="true">
+                  <ImageView fitHeight="720.0" fitWidth="400.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" smooth="true">
                      <image>
                         <Image url="@images/summary_bg.png" />
                      </image>
