@@ -1,0 +1,18 @@
+.tab-toggle {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-opacity: 0.55;
+    -fx-cursor: hand;
+}
+
+.tab-toggle:hover {
+    -fx-opacity: 0.8;
+}
+
+.tab-toggle:selected {
+    -fx-opacity: 1.0;
+    -fx-effect: dropshadow(gaussian, #b179aa, 18, 0.45, 0, 0);
+}
