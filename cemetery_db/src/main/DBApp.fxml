@@ -20,7 +20,7 @@
 
 <!-- Everything below is the original layout scaled 2x (600x400 -> 1200x800). -->
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cemetery.controller.DashboardController">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cemetery.controllers.DBAppController">
    <children>
       <ImageView fitHeight="814.0" fitWidth="1234.0" pickOnBounds="true" StackPane.alignment="CENTER">
          <image>
@@ -45,7 +45,9 @@
                               <Image url="@images/logo.png" />
                            </image>
                         </ImageView>
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="74.0" prefWidth="324.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+
+                        <!-- LOG BURIAL BUTTON -->
+                        <Button onAction="#onLogBurial" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="74.0" prefWidth="324.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
                            <graphic>
                               <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-92.0" translateY="60.0">
                                  <image>
@@ -55,7 +57,9 @@
                            </graphic>
                         </Button>
                         <Region prefHeight="52.0" prefWidth="1308.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="-6.0">
+
+                        <!-- LOG CREMATION BUTTON -->
+                        <Button onAction="#onLogCremation" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="-6.0">
                            <graphic>
                               <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-82.0" translateY="-30.0">
                                  <image>
@@ -65,7 +69,9 @@
                            </graphic>
                         </Button>
                         <Region prefHeight="52.0" prefWidth="1308.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
+
+                        <!-- LOG PAYMENT BUTTON -->
+                        <Button onAction="#onLogPayment" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
                            <graphic>
                               <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-94.0" translateY="-142.0">
                                  <image>
@@ -75,6 +81,8 @@
                            </graphic>
                         </Button>
                         <Region prefHeight="52.0" prefWidth="1308.0" />
+
+                        <!-- GENERATE REPORT BUTTON -->
                         <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="174.0" prefWidth="322.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;">
                            <graphic>
                               <ImageView fitHeight="92.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-78.0" translateY="-230.0">
@@ -85,7 +93,9 @@
                            </graphic>
                         </Button>
                         <Region prefHeight="52.0" prefWidth="1308.0" />
-                        <Button alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="122.0" prefWidth="100.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="110.0" translateY="-14.0">
+
+                        <!-- EXIT BUTTON -->
+                        <Button onAction="#onExit" alignment="CENTER_RIGHT" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="122.0" prefWidth="100.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-border-width: 0;" translateX="110.0" translateY="-14.0">
                            <graphic>
                               <ImageView fitHeight="92.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true" style="-fx-background: transparent; -fx-border-width: 0;" translateX="-70.0">
                                  <image>
