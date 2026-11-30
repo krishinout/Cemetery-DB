@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.scene.image.Image;
 
 public class MainApp extends Application {
 
@@ -12,6 +13,7 @@ public class MainApp extends Application {
     public void start(Stage stage) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource("/cemetery/Login.fxml"));
         stage.setTitle("Cemetery Records Management System");
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/cemetery/images/app_logo.png")));
         stage.setScene(new Scene(root, 600, 400)); // Keep login small
         stage.setResizable(false);
         stage.centerOnScreen();
@@ -22,3 +24,4 @@ public class MainApp extends Application {
         launch(args);
     }
 }
+
