@@ -107,7 +107,7 @@ public class DBAppController {
         setupBurialTable();
     }
 
-    
+
     // =============== TABLE SETUPS ===============
 
     private void setupBurialTable() {
@@ -191,7 +191,19 @@ public class DBAppController {
         TableColumn<Object, String> typeCol = new TableColumn<>("Type");
         typeCol.setCellValueFactory(d -> new SimpleStringProperty(((PaymentRecord) d.getValue()).getPaymentType()));
 
-        tblRecords.getColumns().addAll(idCol, payorCol, dateCol, amountCol, typeCol);
+        // NEW: show which burial / cremation each payment belongs to
+        TableColumn<Object, String> burialIdCol = new TableColumn<>("Burial ID");
+        burialIdCol.setCellValueFactory(d -> {
+            Integer id = ((PaymentRecord) d.getValue()).getBurialId();
+            return new SimpleStringProperty(id == null ? "—" : id.toString());
+        });
+        TableColumn<Object, String> cremationIdCol = new TableColumn<>("Cremation ID");
+        cremationIdCol.setCellValueFactory(d -> {
+            Integer id = ((PaymentRecord) d.getValue()).getCremationId();
+            return new SimpleStringProperty(id == null ? "—" : id.toString());
+        });
+
+        tblRecords.getColumns().addAll(idCol, payorCol, dateCol, amountCol, typeCol, burialIdCol, cremationIdCol);
         tblRecords.setTooltip(new Tooltip("Double-click a row to Edit it"));
 
         tblRecords.setRowFactory(tv -> {
