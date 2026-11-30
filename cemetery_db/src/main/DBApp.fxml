@@ -19,7 +19,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cemetery.controllers.DBAppController">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" stylesheets="@tabs.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cemetery.controllers.DBAppController">
    <children>
       <ImageView fitHeight="814.0" fitWidth="1234.0" pickOnBounds="true" StackPane.alignment="CENTER">
          <image>
@@ -164,7 +164,7 @@
                               <fx:define>
                                  <ToggleGroup fx:id="tabGroup" />
                               </fx:define>
-                              <ToggleButton fx:id="btnBurials" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" selected="true" style="-fx-background-color: transparent; -fx-padding: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" text="Burials" toggleGroup="$tabGroup">
+                              <ToggleButton fx:id="btnBurials" styleClass="tab-toggle" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" selected="true" text="Burials" toggleGroup="$tabGroup">
                                  <graphic>
                                     <ImageView fitHeight="90.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
@@ -173,7 +173,7 @@
                                     </ImageView>
                                  </graphic>
                               </ToggleButton>
-                              <ToggleButton fx:id="btnCremations" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" text="Cremations" toggleGroup="$tabGroup">
+                              <ToggleButton fx:id="btnCremations" styleClass="tab-toggle" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" text="Cremations" toggleGroup="$tabGroup">
                                  <graphic>
                                     <ImageView fitHeight="90.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
@@ -182,7 +182,7 @@
                                     </ImageView>
                                  </graphic>
                               </ToggleButton>
-                              <ToggleButton fx:id="btnPayments" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-padding: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" text="Payments" toggleGroup="$tabGroup">
+                              <ToggleButton fx:id="btnPayments" styleClass="tab-toggle" contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="90.0" prefWidth="190.0" text="Payments" toggleGroup="$tabGroup">
                                  <graphic>
                                     <ImageView fitHeight="90.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
