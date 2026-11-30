@@ -1,0 +1,30 @@
+.root {
+    -fx-font-family: "Arial";
+}
+.table-view {
+    -fx-background-color: transparent;
+}
+.table-view .column-header-background {
+    -fx-background-color: #111111;
+}
+.table-view .column-header {
+    -fx-background-color: transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+}
+.table-view .table-row-cell {
+    -fx-background-color: rgba(30, 30, 30, 0.8);
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+.table-view .table-row-cell:odd {
+    -fx-background-color: rgba(45, 45, 45, 0.8);
+}
+.table-view .table-cell {
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+.table-view .table-row-cell:selected {
+    -fx-background-color: #b46490;
+}
