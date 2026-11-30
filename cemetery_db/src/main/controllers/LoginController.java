@@ -17,6 +17,7 @@ public class LoginController {
         Parent root = FXMLLoader.load(getClass().getResource("/cemetery/DBApp.fxml"));
         Stage stage = (Stage) signInButton.getScene().getWindow();
         stage.setScene(new Scene(root, 1200, 800));
+        stage.setResizable(true);
         stage.centerOnScreen();
     }
 }
