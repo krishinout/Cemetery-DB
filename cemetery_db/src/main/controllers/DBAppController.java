@@ -18,6 +18,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
@@ -95,6 +96,7 @@ public class DBAppController {
         setupBurialTable();
     }
 
+    
     // =============== TABLE SETUPS ===============
 
     private void setupBurialTable() {
@@ -367,6 +369,7 @@ public class DBAppController {
             if (record != null) controller.setBurialRecord(record);
 
             Stage stage = new Stage();
+            applyIcon(stage);
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle(record == null ? "Log New Burial" : "Edit Burial Record");
             stage.setScene(new Scene(root));
@@ -388,6 +391,7 @@ public class DBAppController {
             if (record != null) controller.setCremationRecord(record);
 
             Stage stage = new Stage();
+            applyIcon(stage);
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle(record == null ? "Log New Cremation" : "Edit Cremation Record");
             stage.setScene(new Scene(root));
@@ -409,6 +413,7 @@ public class DBAppController {
             if (record != null) controller.setPaymentRecord(record);
 
             Stage stage = new Stage();
+            applyIcon(stage);
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle(record == null ? "Log New Payment" : "Edit Payment Record");
             stage.setScene(new Scene(root));
@@ -419,12 +424,17 @@ public class DBAppController {
         }
     }
 
+    private void applyIcon(Stage stage) {
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/cemetery/images/app_logo.png")));
+    }
+
     private void showError(Exception e) {
         e.printStackTrace();
         Alert a = new Alert(Alert.AlertType.ERROR);
         a.setTitle("Error");
         a.setHeaderText(null);
         a.setContentText(e.getMessage() != null ? e.getMessage() : e.toString());
+        applyIcon((Stage) a.getDialogPane().getScene().getWindow());
         a.showAndWait();
     }
 }
