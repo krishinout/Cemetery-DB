@@ -13,46 +13,50 @@
                 <font><Font name="Arial" size="24.0" /></font>
             </Label>
 
+            <Label text="Fields marked with * are required." textFill="#9a9a9a">
+                <font><Font size="11.0" /></font>
+            </Label>
+
             <GridPane hgap="10.0" vgap="10.0">
                 <columnConstraints>
                     <ColumnConstraints prefWidth="150.0" />
                     <ColumnConstraints hgrow="ALWAYS" />
                 </columnConstraints>
                 <children>
-                    <Label text="Last Name:" textFill="white" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                    <Label text="Last Name: *" textFill="white" GridPane.rowIndex="0" GridPane.columnIndex="0" />
                     <TextField fx:id="txtLastName" GridPane.rowIndex="0" GridPane.columnIndex="1" />
 
-                    <Label text="First Name:" textFill="white" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                    <Label text="First Name: *" textFill="white" GridPane.rowIndex="1" GridPane.columnIndex="0" />
                     <TextField fx:id="txtFirstName" GridPane.rowIndex="1" GridPane.columnIndex="1" />
 
-                    <Label text="Middle Name:" textFill="white" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                    <Label text="Middle Name: (optional)" textFill="white" GridPane.rowIndex="2" GridPane.columnIndex="0" />
                     <TextField fx:id="txtMiddleName" GridPane.rowIndex="2" GridPane.columnIndex="1" />
 
-                    <Label text="Date of Birth:" textFill="white" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                    <Label text="Date of Birth: (optional)" textFill="white" GridPane.rowIndex="3" GridPane.columnIndex="0" />
                     <DatePicker fx:id="dpDateOfBirth" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1" />
 
-                    <Label text="Date of Death:" textFill="white" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                    <Label text="Date of Death: *" textFill="white" GridPane.rowIndex="4" GridPane.columnIndex="0" />
                     <DatePicker fx:id="dpDateOfDeath" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1" />
 
-                    <Label text="Date of Burial:" textFill="white" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+                    <Label text="Date of Burial: *" textFill="white" GridPane.rowIndex="5" GridPane.columnIndex="0" />
                     <DatePicker fx:id="dpDateOfBurial" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1" />
 
-                    <Label text="Type:" textFill="white" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+                    <Label text="Type: *" textFill="white" GridPane.rowIndex="6" GridPane.columnIndex="0" />
                     <ComboBox fx:id="cbBurialType" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1" />
 
-                    <Label text="Lot Number:" textFill="white" GridPane.rowIndex="7" GridPane.columnIndex="0" />
+                    <Label text="Lot Number: (optional)" textFill="white" GridPane.rowIndex="7" GridPane.columnIndex="0" />
                     <TextField fx:id="txtLotNumber" GridPane.rowIndex="7" GridPane.columnIndex="1" />
 
-                    <Label text="Section:" textFill="white" GridPane.rowIndex="8" GridPane.columnIndex="0" />
+                    <Label text="Section: (optional)" textFill="white" GridPane.rowIndex="8" GridPane.columnIndex="0" />
                     <TextField fx:id="txtSection" GridPane.rowIndex="8" GridPane.columnIndex="1" />
 
-                    <Label text="Apartment Unit:" textFill="white" GridPane.rowIndex="9" GridPane.columnIndex="0" />
+                    <Label text="Apartment Unit: (optional)" textFill="white" GridPane.rowIndex="9" GridPane.columnIndex="0" />
                     <TextField fx:id="txtApartmentUnit" GridPane.rowIndex="9" GridPane.columnIndex="1" />
 
-                    <Label text="Payor Name:" textFill="white" GridPane.rowIndex="10" GridPane.columnIndex="0" />
+                    <Label text="Payor Name: *" textFill="white" GridPane.rowIndex="10" GridPane.columnIndex="0" />
                     <TextField fx:id="txtPayorName" GridPane.rowIndex="10" GridPane.columnIndex="1" />
 
-                    <Label text="Payment Status:" textFill="white" GridPane.rowIndex="11" GridPane.columnIndex="0" />
+                    <Label text="Payment Status: *" textFill="white" GridPane.rowIndex="11" GridPane.columnIndex="0" />
                     <ComboBox fx:id="cbPaymentStatus" maxWidth="Infinity" GridPane.rowIndex="11" GridPane.columnIndex="1" />
                 </children>
             </GridPane>
