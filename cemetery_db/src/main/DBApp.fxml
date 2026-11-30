@@ -102,7 +102,7 @@
                         <Region maxHeight="20.0" minHeight="20.0" prefHeight="20.0" />
 
                         <!-- Generate Report -->
-                        <Button onAction="#onGenerate" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="115.3" minHeight="40.0" minWidth="115.3" mnemonicParsing="false" prefHeight="40.0" prefWidth="115.3" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                        <Button onAction="#onGenerateReport" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="115.3" minHeight="40.0" minWidth="115.3" mnemonicParsing="false" prefHeight="40.0" prefWidth="115.3" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
                            <VBox.margin>
                               <Insets left="92.0" />
                            </VBox.margin>

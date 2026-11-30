@@ -348,8 +348,19 @@ public class DBAppController {
     }
 
     // =============== REPORT ===============
+    /** Report Summary card "Generate" button: updates ONLY the summary labels. */
     @FXML
     void onGenerate(ActionEvent event) {
+        runReport(false);
+    }
+
+    /** Sidebar "Generate Report" button: updates the summary AND shows the report table. */
+    @FXML
+    void onGenerateReport(ActionEvent event) {
+        runReport(true);
+    }
+
+    private void runReport(boolean showTable) {
         try {
             if (cbMonth.getValue() == null) throw new IllegalArgumentException("Pick a month.");
             if (txtYear.getText().trim().isEmpty()) throw new IllegalArgumentException("Enter a year.");
@@ -366,8 +377,8 @@ public class DBAppController {
             lblCremationCount.setText(String.valueOf(cremations));
             lblTotal.setText("₱" + total.toPlainString());
 
-            // Proposal Section 4.0: show the per-record list in the table
-            showRevenueReportTable(rows);
+            // Only the sidebar button replaces the table contents
+            if (showTable) showRevenueReportTable(rows);
         } catch (NumberFormatException nfe) {
             showError(new IllegalArgumentException("Year must be a number (e.g., 2026)."));
         } catch (Exception e) {
@@ -375,7 +386,6 @@ public class DBAppController {
             showError(e);
         }
     }
-
     // =============== SIDEBAR ACTIONS ===============
     @FXML void onLogBurial(ActionEvent event) { openBurialForm(null); }
     @FXML void onLogCremation(ActionEvent event) { openCremationForm(null); }
