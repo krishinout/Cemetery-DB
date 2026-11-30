@@ -26,7 +26,6 @@ public class BurialDAO {
         return r;
     }
 
-    // ---- Filters from the proposal ----
     public List<BurialRecord> findAll() throws SQLException {
         return DBConnection.query("SELECT * FROM burial_records ORDER BY date_of_burial", BurialDAO::map);
     }
@@ -37,11 +36,16 @@ public class BurialDAO {
                 BurialDAO::map, month, year);
     }
 
-    /** Apartment records by unit and/or section. Pass null (not "") to ignore either one. */
     public List<BurialRecord> findByUnitSection(String unit, String section) throws SQLException {
         return DBConnection.query("SELECT * FROM burial_records WHERE burial_type='Apartment' "
                         + "AND (? IS NULL OR apartment_unit=?) AND (? IS NULL OR section=?) ORDER BY section, apartment_unit",
                 BurialDAO::map, unit, unit, section, section);
+    }
+
+    /** Case-insensitive partial match on section (works for any burial type). */
+    public List<BurialRecord> findBySection(String section) throws SQLException {
+        return DBConnection.query("SELECT * FROM burial_records WHERE section LIKE ? ORDER BY date_of_burial",
+                BurialDAO::map, "%" + section + "%");
     }
 
     public List<BurialRecord> findByType(String type) throws SQLException {
@@ -54,7 +58,6 @@ public class BurialDAO {
                 BurialDAO::map, status);
     }
 
-    // ---- Add / edit / delete ----
     private Object[] values(BurialRecord r) {
         return new Object[] { r.getLastName(), r.getFirstName(), r.getMiddleName(), r.getDateOfBirth(),
                 r.getDateOfDeath(), r.getDateOfBurial(), r.getBurialType(), r.getLotNumber(), r.getSection(),

@@ -10,15 +10,14 @@ import javafx.stage.Stage;
 
 public class LoginController {
 
-    @FXML
-    private Button signInButton;
+    @FXML private Button signInButton;
 
     @FXML
     void handleSignIn(ActionEvent event) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/DBApp.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/cemetery/DBApp.fxml"));
         Stage stage = (Stage) signInButton.getScene().getWindow();
-        stage.setScene(new Scene(root));
+        stage.setScene(new Scene(root, 1200, 800));
+        stage.setResizable(true);
+        stage.centerOnScreen();
     }
-
-
 }

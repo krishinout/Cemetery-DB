@@ -22,13 +22,14 @@ public class ReportDAO {
         String sql =
                 "SELECT 'Burial' AS record_type, b.burial_id AS record_id, "
                         + "  CONCAT(b.deceased_last_name, ', ', b.deceased_first_name) AS deceased, "
-                        + "  SUM(p.payment_amount) AS revenue "
+                        + "  COALESCE(SUM(p.payment_amount), 0) AS revenue "
                         + "FROM burial_records b JOIN payment_records p ON p.burial_id = b.burial_id "
                         + "WHERE YEAR(p.payment_date)=? AND MONTH(p.payment_date)=? "
                         + "GROUP BY b.burial_id, b.deceased_last_name, b.deceased_first_name "
                         + "UNION ALL "
                         + "SELECT 'Cremation', c.cremation_id, "
-                        + "  CONCAT(c.deceased_last_name, ', ', c.deceased_first_name), SUM(p.payment_amount) "
+                        + "  CONCAT(c.deceased_last_name, ', ', c.deceased_first_name), "
+                        + "  COALESCE(SUM(p.payment_amount), 0) "
                         + "FROM cremation_records c JOIN payment_records p ON p.cremation_id = c.cremation_id "
                         + "WHERE YEAR(p.payment_date)=? AND MONTH(p.payment_date)=? "
                         + "GROUP BY c.cremation_id, c.deceased_last_name, c.deceased_first_name "
@@ -37,6 +38,9 @@ public class ReportDAO {
     }
 
     public static BigDecimal total(List<ReportRow> rows) {
-        return rows.stream().map(ReportRow::getRevenue).reduce(BigDecimal.ZERO, BigDecimal::add);
+        return rows.stream()
+                .map(ReportRow::getRevenue)
+                .filter(Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }

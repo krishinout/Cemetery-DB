@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<StackPane prefWidth="500.0" prefHeight="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cemetery.controllers.LogBurialController" style="-fx-background-color: #1e1e1e;">
+    <VBox spacing="15.0" style="-fx-padding: 30px;">
+        <children>
+            <!-- Dynamic Title -->
+            <Label fx:id="lblTitle" text="Log New Burial" textFill="#b179aa">
+                <font><Font name="Arial" size="24.0" /></font>
+            </Label>
+
+            <Label text="Fields marked with * are required." textFill="#9a9a9a">
+                <font><Font size="11.0" /></font>
+            </Label>
+
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="150.0" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+                <children>
+                    <Label text="Last Name: *" textFill="white" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                    <TextField fx:id="txtLastName" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                    <Label text="First Name: *" textFill="white" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                    <TextField fx:id="txtFirstName" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                    <Label text="Middle Name: (optional)" textFill="white" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                    <TextField fx:id="txtMiddleName" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                    <Label text="Date of Birth: (optional)" textFill="white" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                    <DatePicker fx:id="dpDateOfBirth" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                    <Label text="Date of Death: *" textFill="white" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                    <DatePicker fx:id="dpDateOfDeath" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+
+                    <Label text="Date of Burial: *" textFill="white" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+                    <DatePicker fx:id="dpDateOfBurial" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+
+                    <Label text="Type: *" textFill="white" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+                    <ComboBox fx:id="cbBurialType" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1" />
+
+                    <Label text="Lot Number: (optional)" textFill="white" GridPane.rowIndex="7" GridPane.columnIndex="0" />
+                    <TextField fx:id="txtLotNumber" GridPane.rowIndex="7" GridPane.columnIndex="1" />
+
+                    <Label text="Section: (optional)" textFill="white" GridPane.rowIndex="8" GridPane.columnIndex="0" />
+                    <TextField fx:id="txtSection" GridPane.rowIndex="8" GridPane.columnIndex="1" />
+
+                    <Label text="Apartment Unit: (optional)" textFill="white" GridPane.rowIndex="9" GridPane.columnIndex="0" />
+                    <TextField fx:id="txtApartmentUnit" GridPane.rowIndex="9" GridPane.columnIndex="1" />
+
+                    <Label text="Payor Name: *" textFill="white" GridPane.rowIndex="10" GridPane.columnIndex="0" />
+                    <TextField fx:id="txtPayorName" GridPane.rowIndex="10" GridPane.columnIndex="1" />
+
+                    <Label text="Payment Status: *" textFill="white" GridPane.rowIndex="11" GridPane.columnIndex="0" />
+                    <ComboBox fx:id="cbPaymentStatus" maxWidth="Infinity" GridPane.rowIndex="11" GridPane.columnIndex="1" />
+                </children>
+            </GridPane>
+
+            <HBox alignment="CENTER_RIGHT" spacing="15.0" style="-fx-padding: 20px 0 0 0;">
+                <children>
+                    <Button onAction="#onCancel" text="Cancel" style="-fx-background-color: #555555; -fx-text-fill: white; -fx-cursor: hand;" />
+                    <Button onAction="#onSave" text="Save Record" style="-fx-background-color: #b46490; -fx-text-fill: white; -fx-cursor: hand;" />
+                </children>
+            </HBox>
+        </children>
+    </VBox>
+</StackPane>

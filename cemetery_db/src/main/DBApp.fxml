@@ -19,9 +19,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Everything below is the original layout scaled 2x (600x400 -> 1200x800). -->
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cemetery.controller.DashboardController">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cemetery.controllers.DBAppController">
    <children>
       <ImageView fitHeight="814.0" fitWidth="1234.0" pickOnBounds="true" StackPane.alignment="CENTER">
          <image>
@@ -29,7 +27,6 @@
          </image>
       </ImageView>
 
-      <!-- Pinned left + translateX -354 keeps the sidebar where it was in your original layout. -->
       <BorderPane prefHeight="400.0" prefWidth="400.0" translateX="-354.0" StackPane.alignment="CENTER_LEFT">
          <left>
             <StackPane prefHeight="300.0" prefWidth="400.0" translateX="300.0" BorderPane.alignment="CENTER">
@@ -40,18 +37,6 @@
                      </image>
                   </ImageView>
 
-                  <!-- SIDEBAR.
-                       The button PNGs are 1920x1080 canvases (exit is 2000x2000) with the artwork at a different
-                       spot inside each one. Each ImageView has a viewport that crops it to just its artwork.
-                       Each Button is exactly as wide as its image (prefWidth = fitWidth) and is placed with a
-                       left margin, so the button box has no empty space on its left.
-
-                       KNOBS
-                       1) Left margin of every button (Insets left="92.0"): moves all 5 left or right together.
-                       2) The first Region under the logo (84.0): moves the whole stack of 4 buttons up or down.
-                          Spacing is 60 px center to center (40 px button + 20 px Region).
-                       3) Button size: fitWidth on the ImageView. If you change it, set the same value as that
-                          button's prefWidth, minWidth and maxWidth. -->
                   <VBox alignment="CENTER_LEFT" prefHeight="400.0" prefWidth="776.0">
                      <children>
                         <ImageView fitHeight="90.0" fitWidth="230.0" pickOnBounds="true" preserveRatio="true" translateX="84.0" translateY="40.0">
@@ -60,11 +45,10 @@
                            </image>
                         </ImageView>
 
-                        <!-- KNOB 2: gap between logo and the first button -->
                         <Region maxHeight="84.0" minHeight="84.0" prefHeight="84.0" />
 
                         <!-- Log Burial -->
-                        <Button alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="88.7" minHeight="40.0" minWidth="88.7" mnemonicParsing="false" pickOnBounds="false" prefHeight="40.0" prefWidth="88.7" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                        <Button onAction="#onLogBurial" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="88.7" minHeight="40.0" minWidth="88.7" mnemonicParsing="false" prefHeight="40.0" prefWidth="88.7" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
                            <VBox.margin>
                               <Insets left="92.0" />
                            </VBox.margin>
@@ -82,7 +66,7 @@
                         <Region maxHeight="20.0" minHeight="20.0" prefHeight="20.0" />
 
                         <!-- Log Cremation -->
-                        <Button alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="111.2" minHeight="40.0" minWidth="111.2" mnemonicParsing="false" pickOnBounds="false" prefHeight="40.0" prefWidth="111.2" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                        <Button onAction="#onLogCremation" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="111.2" minHeight="40.0" minWidth="111.2" mnemonicParsing="false" prefHeight="40.0" prefWidth="111.2" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
                            <VBox.margin>
                               <Insets left="92.0" />
                            </VBox.margin>
@@ -100,7 +84,7 @@
                         <Region maxHeight="20.0" minHeight="20.0" prefHeight="20.0" />
 
                         <!-- Log Payment -->
-                        <Button alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="100.1" minHeight="40.0" minWidth="100.1" mnemonicParsing="false" pickOnBounds="false" prefHeight="40.0" prefWidth="100.1" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                        <Button onAction="#onLogPayment" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="100.1" minHeight="40.0" minWidth="100.1" mnemonicParsing="false" prefHeight="40.0" prefWidth="100.1" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
                            <VBox.margin>
                               <Insets left="92.0" />
                            </VBox.margin>
@@ -118,7 +102,7 @@
                         <Region maxHeight="20.0" minHeight="20.0" prefHeight="20.0" />
 
                         <!-- Generate Report -->
-                        <Button alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="115.3" minHeight="40.0" minWidth="115.3" mnemonicParsing="false" pickOnBounds="false" prefHeight="40.0" prefWidth="115.3" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                        <Button onAction="#onGenerate" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="115.3" minHeight="40.0" minWidth="115.3" mnemonicParsing="false" prefHeight="40.0" prefWidth="115.3" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
                            <VBox.margin>
                               <Insets left="92.0" />
                            </VBox.margin>
@@ -134,11 +118,10 @@
                            </graphic>
                         </Button>
 
-                        <!-- pushes Exit down to the bottom of the sidebar -->
                         <Region VBox.vgrow="ALWAYS" />
 
-                        <!-- Exit (bottom margin = distance from the bottom edge) -->
-                        <Button alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="34.4" minHeight="40.0" minWidth="34.4" mnemonicParsing="false" pickOnBounds="false" prefHeight="40.0" prefWidth="34.4" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
+                        <!-- Exit -->
+                        <Button onAction="#onExit" alignment="CENTER_LEFT" contentDisplay="GRAPHIC_ONLY" maxHeight="40.0" maxWidth="34.4" minHeight="40.0" minWidth="34.4" mnemonicParsing="false" prefHeight="40.0" prefWidth="34.4" style="-fx-background-color: null; -fx-padding: 0; -fx-border-width: 0; -fx-cursor: hand;">
                            <VBox.margin>
                               <Insets bottom="40.0" left="92.0" />
                            </VBox.margin>
@@ -159,11 +142,9 @@
             </StackPane>
          </left>
 
-         <!-- CENTER: 680 wide (min = pref = max so the width is fixed). -->
          <center>
             <StackPane maxWidth="680.0" minWidth="680.0" prefHeight="702.0" prefWidth="680.0" translateX="-730.0" BorderPane.alignment="CENTER">
                <children>
-                  <!-- spacing is 0: every gap below is set by a margin on the item underneath it -->
                   <VBox alignment="TOP_CENTER" maxHeight="750.0" maxWidth="680.0" minHeight="600.0" minWidth="680.0" prefHeight="788.0" prefWidth="680.0" spacing="0.0">
                      <padding>
                         <Insets bottom="20.0" left="20.0" right="20.0" top="4.0" />
@@ -175,7 +156,6 @@
                            </font>
                         </Label>
 
-                        <!-- Tabs. Top margin = gap to "Welcome Back" (more negative = closer). -->
                         <HBox alignment="CENTER_LEFT" maxHeight="90.0" minHeight="90.0" prefHeight="90.0" spacing="10.0">
                            <VBox.margin>
                               <Insets left="-26.0" top="-12.0" />
@@ -214,12 +194,10 @@
                            </children>
                         </HBox>
 
-                        <!-- Search bar: [Search by] [text field | month + year] -->
                         <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="8.0">
                            <children>
                               <ComboBox fx:id="cbSearchBy" minHeight="42.0" prefHeight="42.0" prefWidth="144.0" promptText="Search By" style="-fx-background-color: #111111; -fx-background-radius: 50; -fx-font-size: 16; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 20, 0, 0, 6);" />
 
-                              <!-- Text mode (Name, ID, ...) -->
                               <StackPane fx:id="textSearchBox" alignment="CENTER_LEFT" maxWidth="Infinity" HBox.hgrow="ALWAYS">
                                  <children>
                                     <TextField fx:id="txtSearch" maxWidth="Infinity" minHeight="-Infinity" prefHeight="42.0" prefWidth="534.0" promptText="Search Records" style="-fx-background-color: #111111; -fx-background-radius: 50; -fx-text-fill: white; -fx-prompt-text-fill: #9a9a9a; -fx-padding: 0 40 0 72; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 20, 0, 0, 6);">
@@ -238,7 +216,6 @@
                                  </children>
                               </StackPane>
 
-                              <!-- Date mode: hidden until "Date" is picked in cbSearchBy -->
                               <HBox fx:id="dateSearchBox" alignment="CENTER_LEFT" managed="false" spacing="8.0" visible="false" HBox.hgrow="ALWAYS">
                                  <children>
                                     <ComboBox fx:id="cbSearchMonth" maxWidth="Infinity" minHeight="42.0" prefHeight="42.0" promptText="Month" style="-fx-background-color: #111111; -fx-background-radius: 50; -fx-font-size: 16; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" HBox.hgrow="ALWAYS" />
@@ -252,7 +229,6 @@
                            </children>
                         </HBox>
 
-                        <!-- Table. Top margin = gap to the search bar (bigger = more space). -->
                         <TableView fx:id="tblRecords" maxHeight="Infinity" maxWidth="Infinity" minHeight="240.0" style="-fx-control-inner-background: black; -fx-base: black;" stylesheets="@table.css" VBox.vgrow="ALWAYS">
                            <VBox.margin>
                               <Insets top="40.0" />
@@ -271,14 +247,13 @@
             </StackPane>
          </center>
 
-         <!-- RIGHT: report summary card, 250 wide. Uses its own cbMonth/txtYear, separate from the search bar. -->
          <right>
             <StackPane maxWidth="250.0" minWidth="250.0" prefWidth="250.0" translateX="-710.0" BorderPane.alignment="TOP_RIGHT">
                <BorderPane.margin>
                   <Insets bottom="20.0" top="88.0" />
                </BorderPane.margin>
                <children>
-                  <ImageView fx:id="summaryBg" fitHeight="720.0" fitWidth="400.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" smooth="true">
+                  <ImageView fitHeight="720.0" fitWidth="400.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" smooth="true">
                      <image>
                         <Image url="@images/summary_bg.png" />
                      </image>
