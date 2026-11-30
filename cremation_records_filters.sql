@@ -1,9 +1,10 @@
-USE cemetery_records;
+USE cemetery_db;
+
 -- Viewing cremation records based on specified cremation date (month and year)
-SELECT * 
+SELECT *
 FROM cremation_records
 WHERE MONTH(date_of_cremation) = 6
-	AND YEAR(date_of_cremation) = 2027
+  AND YEAR(date_of_cremation) = 2027
 ORDER BY date_of_cremation;
 
 -- Viewing cremation records based on funeral home
