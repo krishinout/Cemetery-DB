@@ -1,4 +1,4 @@
-USE cemetery_records;
+USE cemetery_db;
 -- Viewing burial records based on specified burial date (month and year) --
 SELECT *
 FROM burial_records
