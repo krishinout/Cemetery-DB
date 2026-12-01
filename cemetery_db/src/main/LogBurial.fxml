@@ -8,7 +8,6 @@
 <StackPane prefWidth="500.0" prefHeight="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cemetery.controllers.LogBurialController" style="-fx-background-color: #1e1e1e;">
     <VBox spacing="15.0" style="-fx-padding: 30px;">
         <children>
-            <!-- Dynamic Title -->
             <Label fx:id="lblTitle" text="Log New Burial" textFill="#b179aa">
                 <font><Font name="Arial" size="24.0" /></font>
             </Label>
@@ -19,7 +18,7 @@
 
             <GridPane hgap="10.0" vgap="10.0">
                 <columnConstraints>
-                    <ColumnConstraints prefWidth="150.0" />
+                    <ColumnConstraints prefWidth="170.0" />
                     <ColumnConstraints hgrow="ALWAYS" />
                 </columnConstraints>
                 <children>
@@ -32,7 +31,7 @@
                     <Label text="Middle Name: (optional)" textFill="white" GridPane.rowIndex="2" GridPane.columnIndex="0" />
                     <TextField fx:id="txtMiddleName" GridPane.rowIndex="2" GridPane.columnIndex="1" />
 
-                    <Label text="Date of Birth: (optional)" textFill="white" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                    <Label text="Date of Birth: *" textFill="white" GridPane.rowIndex="3" GridPane.columnIndex="0" />
                     <DatePicker fx:id="dpDateOfBirth" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1" />
 
                     <Label text="Date of Death: *" textFill="white" GridPane.rowIndex="4" GridPane.columnIndex="0" />
@@ -44,13 +43,13 @@
                     <Label text="Type: *" textFill="white" GridPane.rowIndex="6" GridPane.columnIndex="0" />
                     <ComboBox fx:id="cbBurialType" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1" />
 
-                    <Label text="Lot Number: (optional)" textFill="white" GridPane.rowIndex="7" GridPane.columnIndex="0" />
+                    <Label text="Lot Number: (required for Niche)" textFill="white" GridPane.rowIndex="7" GridPane.columnIndex="0" wrapText="true" />
                     <TextField fx:id="txtLotNumber" GridPane.rowIndex="7" GridPane.columnIndex="1" />
 
-                    <Label text="Section: (optional)" textFill="white" GridPane.rowIndex="8" GridPane.columnIndex="0" />
+                    <Label text="Section: (required for Niche)" textFill="white" GridPane.rowIndex="8" GridPane.columnIndex="0" wrapText="true" />
                     <TextField fx:id="txtSection" GridPane.rowIndex="8" GridPane.columnIndex="1" />
 
-                    <Label text="Apartment Unit: (optional)" textFill="white" GridPane.rowIndex="9" GridPane.columnIndex="0" />
+                    <Label text="Apartment Unit: (required for Apartment)" textFill="white" GridPane.rowIndex="9" GridPane.columnIndex="0" wrapText="true" />
                     <TextField fx:id="txtApartmentUnit" GridPane.rowIndex="9" GridPane.columnIndex="1" />
 
                     <Label text="Payor Name: *" textFill="white" GridPane.rowIndex="10" GridPane.columnIndex="0" />
