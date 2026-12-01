@@ -15,17 +15,17 @@ USE `cemetery_db`;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `cemetery_db`.`cremation_records` (
   `cremation_id` INT NOT NULL AUTO_INCREMENT,
-  `deceased_last_name` VARCHAR(52) NOT NULL,
-  `deceased_first_name` VARCHAR(52) NOT NULL,
-  `deceased_middle_name` VARCHAR(52) NULL,
+  `deceased_last_name` VARCHAR(45) NOT NULL,
+  `deceased_first_name` VARCHAR(45) NOT NULL,
+  `deceased_middle_name` VARCHAR(45) NULL,
   `date_of_birth` DATE NOT NULL,
   `date_of_death` DATE NOT NULL,
   `date_of_cremation` DATE NOT NULL,
-  `funeral_home` VARCHAR(52) NOT NULL,
+  `funeral_home` VARCHAR(45) NOT NULL,
   `payor_name` VARCHAR(100) NOT NULL,
   `payment_status` ENUM('Paid', 'Pending Payment') NOT NULL DEFAULT 'Pending Payment',
   PRIMARY KEY (`cremation_id`),
-  CONSTRAINT `chk_death_after_birth` CHECK (`date_of_death` >= `date_of_birth`),
+  CONSTRAINT `chk_cremation_death_after_birth` CHECK (`date_of_death` >= `date_of_birth`),
   CONSTRAINT `chk_cremation_after_death` CHECK (`date_of_cremation` >= `date_of_death`)
 ) ENGINE = InnoDB;
 
@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS `cemetery_db`.`burial_records` (
   `deceased_last_name` VARCHAR(45) NOT NULL,
   `deceased_first_name` VARCHAR(45) NOT NULL,
   `deceased_middle_name` VARCHAR(45) NULL,
-  `date_of_birth` DATE NULL,
+  `date_of_birth` DATE NOT NULL,
   `date_of_death` DATE NOT NULL,
   `date_of_burial` DATE NOT NULL,
   `burial_type` ENUM('Niche', 'Apartment') NOT NULL,
@@ -45,8 +45,15 @@ CREATE TABLE IF NOT EXISTS `cemetery_db`.`burial_records` (
   `section` VARCHAR(50) NULL,
   `apartment_unit` VARCHAR(20) NULL,
   `payor_name` VARCHAR(100) NOT NULL,
-  `payment_status` ENUM('Paid', 'Pending Payment') NOT NULL,
-  PRIMARY KEY (`burial_id`)
+  `payment_status` ENUM('Paid', 'Pending Payment') NOT NULL DEFAULT 'Pending Payment',
+  PRIMARY KEY (`burial_id`),
+  -- so the loc would be unique for each burial
+  UNIQUE INDEX `uq_burial_niche_location` (`section`, `lot_number`),
+  UNIQUE INDEX `uq_burial_apartment_unit` (`section`, `apartment_unit`),
+  CONSTRAINT `chk_burial_death_after_birth` CHECK (`date_of_birth` IS NULL OR `date_of_death` >= `date_of_birth`),
+  CONSTRAINT `chk_burial_after_death` CHECK (`date_of_burial` >= `date_of_death`),
+  CONSTRAINT `chk_burial_location` CHECK ((`burial_type` = 'Niche' AND `section` IS NOT NULL AND `lot_number` IS NOT NULL AND `apartment_unit` IS NULL)
+  OR (`burial_type` = 'Apartment' AND `apartment_unit` IS NOT NULL AND `lot_number` IS NULL))
 ) ENGINE = InnoDB;
 
 -- -----------------------------------------------------
@@ -66,11 +73,8 @@ CREATE TABLE IF NOT EXISTS `cemetery_db`.`payment_records` (
   CONSTRAINT `fk_cremation_payment`
     FOREIGN KEY (`cremation_id`) REFERENCES `cemetery_db`.`cremation_records` (`cremation_id`),
   CONSTRAINT `chk_amount_positive` CHECK (`payment_amount` > 0),
-  CONSTRAINT `chk_payment_target` CHECK (
-    (`payment_type` IN ('Niche', 'Apartment') AND `burial_id` IS NOT NULL AND `cremation_id` IS NULL)
-    OR
-    (`payment_type` = 'Cremation' AND `cremation_id` IS NOT NULL AND `burial_id` IS NULL)
-  )
+  CONSTRAINT `chk_payment_one_target` CHECK (`burial_id` IS NULL XOR `cremation_id` IS NULL),
+  CONSTRAINT `chk_payment_type_match` CHECK ((`payment_type` = 'Cremation') = (`cremation_id` IS NOT NULL))
 ) ENGINE = InnoDB;
 
 SET SQL_MODE=@OLD_SQL_MODE;
