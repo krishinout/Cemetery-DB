@@ -123,14 +123,6 @@ public class LogBurialController {
 
             if (onSaveSuccess != null) onSaveSuccess.run();
             closeWindow();
-        } catch (SQLIntegrityConstraintViolationException dbErr) {
-            String msg = dbErr.getMessage() == null ? "" : dbErr.getMessage();
-            if (msg.contains("uq_burial_niche_location"))
-                showError("This Niche slot (Section + Lot Number) is already occupied. Choose a different slot.");
-            else if (msg.contains("uq_burial_apartment_unit"))
-                showError("This Apartment Unit in that Section is already occupied. Choose a different unit.");
-            else
-                showError("Database constraint violation: " + msg);
         } catch (Exception e) {
             e.printStackTrace();
             showError(e.getMessage() != null ? e.getMessage() : e.toString());
