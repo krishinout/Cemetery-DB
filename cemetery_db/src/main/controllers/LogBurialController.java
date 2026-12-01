@@ -8,6 +8,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import java.sql.SQLIntegrityConstraintViolationException;
+
 public class LogBurialController {
 
     @FXML private Label lblTitle;
@@ -48,18 +50,37 @@ public class LogBurialController {
     @FXML
     void onSave(ActionEvent event) {
         try {
+            // --- required fields ---
             if (txtLastName.getText().trim().isEmpty())   throw new IllegalArgumentException("Last Name is required.");
             if (txtFirstName.getText().trim().isEmpty())  throw new IllegalArgumentException("First Name is required.");
+            if (dpDateOfBirth.getValue() == null)         throw new IllegalArgumentException("Date of Birth is required.");
             if (dpDateOfDeath.getValue() == null)         throw new IllegalArgumentException("Date of Death is required.");
             if (dpDateOfBurial.getValue() == null)        throw new IllegalArgumentException("Date of Burial is required.");
             if (cbBurialType.getValue() == null)          throw new IllegalArgumentException("Type is required.");
             if (txtPayorName.getText().trim().isEmpty())  throw new IllegalArgumentException("Payor Name is required.");
             if (cbPaymentStatus.getValue() == null)       throw new IllegalArgumentException("Payment Status is required.");
 
-            if (dpDateOfBirth.getValue() != null && dpDateOfDeath.getValue().isBefore(dpDateOfBirth.getValue()))
+            // --- date order ---
+            if (dpDateOfDeath.getValue().isBefore(dpDateOfBirth.getValue()))
                 throw new IllegalArgumentException("Date of Death cannot be before Date of Birth.");
             if (dpDateOfBurial.getValue().isBefore(dpDateOfDeath.getValue()))
                 throw new IllegalArgumentException("Date of Burial cannot be before Date of Death.");
+
+            // --- location shape must match burial type (chk_burial_location) ---
+            String type = cbBurialType.getValue();
+            String lot  = txtLotNumber.getText().trim();
+            String sec  = txtSection.getText().trim();
+            String unit = txtApartmentUnit.getText().trim();
+
+            if (type.equals("Niche")) {
+                if (sec.isEmpty())   throw new IllegalArgumentException("Section is required for a Niche burial.");
+                if (lot.isEmpty())   throw new IllegalArgumentException("Lot Number is required for a Niche burial.");
+                if (!unit.isEmpty()) throw new IllegalArgumentException("Apartment Unit must be empty for a Niche burial.");
+            } else { // Apartment
+                if (unit.isEmpty())  throw new IllegalArgumentException("Apartment Unit is required for an Apartment burial.");
+                if (!lot.isEmpty())  throw new IllegalArgumentException("Lot Number must be empty for an Apartment burial.");
+                // section is allowed for Apartment
+            }
 
             BurialRecord r = (recordToEdit != null) ? recordToEdit : new BurialRecord();
             r.setLastName(txtLastName.getText().trim());
@@ -68,10 +89,10 @@ public class LogBurialController {
             r.setDateOfBirth(dpDateOfBirth.getValue());
             r.setDateOfDeath(dpDateOfDeath.getValue());
             r.setDateOfBurial(dpDateOfBurial.getValue());
-            r.setBurialType(cbBurialType.getValue());
-            r.setLotNumber(emptyToNull(txtLotNumber.getText()));
-            r.setSection(emptyToNull(txtSection.getText()));
-            r.setApartmentUnit(emptyToNull(txtApartmentUnit.getText()));
+            r.setBurialType(type);
+            r.setLotNumber(emptyToNull(lot));
+            r.setSection(emptyToNull(sec));
+            r.setApartmentUnit(emptyToNull(unit));
             r.setPayorName(txtPayorName.getText().trim());
             r.setPaymentStatus(cbPaymentStatus.getValue());
 
@@ -80,6 +101,15 @@ public class LogBurialController {
 
             if (onSaveSuccess != null) onSaveSuccess.run();
             closeWindow();
+        } catch (SQLIntegrityConstraintViolationException dbErr) {
+            // Duplicate slot or other DB constraint violation — friendly message
+            String msg = dbErr.getMessage() == null ? "" : dbErr.getMessage();
+            if (msg.contains("uq_burial_niche_location"))
+                showError("This Niche slot (Section + Lot Number) is already occupied. Choose a different slot.");
+            else if (msg.contains("uq_burial_apartment_unit"))
+                showError("This Apartment Unit in that Section is already occupied. Choose a different unit.");
+            else
+                showError("Database constraint violation: " + msg);
         } catch (Exception e) {
             e.printStackTrace();
             showError(e.getMessage() != null ? e.getMessage() : e.toString());
