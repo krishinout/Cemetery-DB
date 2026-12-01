@@ -46,7 +46,7 @@
                     <Label text="Lot Number: (required for Niche)" textFill="white" GridPane.rowIndex="7" GridPane.columnIndex="0" wrapText="true" />
                     <TextField fx:id="txtLotNumber" GridPane.rowIndex="7" GridPane.columnIndex="1" />
 
-                    <Label text="Section: (required for Niche)" textFill="white" GridPane.rowIndex="8" GridPane.columnIndex="0" wrapText="true" />
+                    <Label text="Section: *" textFill="white" GridPane.rowIndex="8" GridPane.columnIndex="0" />
                     <TextField fx:id="txtSection" GridPane.rowIndex="8" GridPane.columnIndex="1" />
 
                     <Label text="Apartment Unit: (required for Apartment)" textFill="white" GridPane.rowIndex="9" GridPane.columnIndex="0" wrapText="true" />
