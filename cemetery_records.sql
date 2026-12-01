@@ -50,10 +50,10 @@ CREATE TABLE IF NOT EXISTS `cemetery_db`.`burial_records` (
   -- so the loc would be unique for each burial
   UNIQUE INDEX `uq_burial_niche_location` (`section`, `lot_number`),
   UNIQUE INDEX `uq_burial_apartment_unit` (`section`, `apartment_unit`),
-  CONSTRAINT `chk_burial_death_after_birth` CHECK (`date_of_birth` IS NULL OR `date_of_death` >= `date_of_birth`),
+  CONSTRAINT `chk_burial_death_after_birth` CHECK (`date_of_death` >= `date_of_birth`),
   CONSTRAINT `chk_burial_after_death` CHECK (`date_of_burial` >= `date_of_death`),
   CONSTRAINT `chk_burial_location` CHECK ((`burial_type` = 'Niche' AND `section` IS NOT NULL AND `lot_number` IS NOT NULL AND `apartment_unit` IS NULL)
-  OR (`burial_type` = 'Apartment' AND `apartment_unit` IS NOT NULL AND `lot_number` IS NULL))
+  OR (`burial_type` = 'Apartment' AND `section` IS NOT NULL AND `apartment_unit` IS NOT NULL AND `lot_number` IS NULL))
 ) ENGINE = InnoDB;
 
 -- -----------------------------------------------------
